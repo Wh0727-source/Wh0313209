@@ -36,18 +36,24 @@ export class HomeStore {
     if (this.ready) {
       return;
     }
-    await this.repository.init(context);
-    const saved = await this.repository.load();
-    if (saved !== null && saved.version === 1) {
-      this.devices = saved.devices;
-      this.rules = saved.rules;
-      this.logs = saved.logs;
-    } else {
-      this.seedData();
-    }
+    // 先写入默认数据，保证界面首次刷新就有内容
+    this.seedData();
     this.engine = new RuleEngine(this.devices, this.rules, this.logs);
     this.ready = true;
-    await this.persist();
+    try {
+      await this.repository.init(context);
+      const saved = await this.repository.load();
+      if (saved !== null && saved.version === 1 && saved.devices.length > 0) {
+        this.devices = saved.devices;
+        this.rules = saved.rules;
+        this.logs = saved.logs;
+        this.engine = new RuleEngine(this.devices, this.rules, this.logs);
+      } else {
+        await this.persist();
+      }
+    } catch (error) {
+      // 持久化不可用时保留默认数据，保证应用可继续运行
+    }
   }
 
   startSimulation(): void {
