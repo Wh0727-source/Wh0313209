@@ -1,4 +1,5 @@
 import { router } from '@kit.ArkUI';
+import { common } from '@kit.AbilityKit';
 import { HomeStore } from '../viewmodel/HomeStore';
 import { DeviceCard } from '../components/DeviceCard';
 import { DeviceInfo } from '../model/Types';
@@ -10,6 +11,12 @@ struct DevicesPage {
   private timerId: number = -1;
 
   aboutToAppear(): void {
+    HomeStore.getInstance().init(getContext(this) as common.Context).then(() => {
+      HomeStore.getInstance().startSimulation();
+      this.refresh();
+    }).catch(() => {
+      this.refresh();
+    });
     this.refresh();
     this.timerId = setInterval(() => this.refresh(), 1000);
   }

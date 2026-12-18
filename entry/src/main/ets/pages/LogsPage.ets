@@ -1,4 +1,5 @@
 import { router } from '@kit.ArkUI';
+import { common } from '@kit.AbilityKit';
 import { HomeStore } from '../viewmodel/HomeStore';
 import { LogLevel, RuleLog } from '../model/Types';
 
@@ -19,6 +20,12 @@ struct LogsPage {
   private timerId: number = -1;
 
   aboutToAppear(): void {
+    HomeStore.getInstance().init(getContext(this) as common.Context).then(() => {
+      HomeStore.getInstance().startSimulation();
+      this.refresh();
+    }).catch(() => {
+      this.refresh();
+    });
     this.refresh();
     this.timerId = setInterval(() => this.refresh(), 1000);
   }

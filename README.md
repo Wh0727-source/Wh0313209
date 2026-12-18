@@ -61,9 +61,11 @@ entry/src/main/ets/
 
 ## 六、运行截图与录屏
 
-提交前请将真实模拟器或真机截图放入 `screenshots/`，建议命名：
+- 运行截图：`screenshots/01-home.png`（首页）
+- 运行录屏：`recordings/demo.mp4`（模拟器操作演示）
 
-- `01-home.png`：首页设备概览和最近日志
+建议继续补充以下截图：
+
 - `02-devices.png`：设备控制页
 - `03-rules.png`：规则列表页
 - `04-rule-edit.png`：规则编辑页
