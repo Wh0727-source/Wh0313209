@@ -1,0 +1,85 @@
+{
+  "case": "正常：30.2℃触发高温制冷",
+  "assertion": "空调电源",
+  "expected": "ON",
+  "actual": "ON",
+  "result": "PASS"
+}
+{
+  "case": "正常：30.2℃触发高温制冷",
+  "assertion": "目标温度",
+  "expected": 26,
+  "actual": 26,
+  "result": "PASS"
+}
+{
+  "case": "正常：30.2℃触发高温制冷",
+  "assertion": "成功日志数",
+  "expected": 1,
+  "actual": 1,
+  "result": "PASS"
+}
+{
+  "case": "正常：30.2℃触发高温制冷",
+  "assertion": "日志级别",
+  "expected": "SUCCESS",
+  "actual": "SUCCESS",
+  "result": "PASS"
+}
+{
+  "case": "正常：30.2℃触发高温制冷",
+  "assertion": "触发次数",
+  "expected": 1,
+  "actual": 1,
+  "result": "PASS"
+}
+{
+  "case": "边界：温度恰好等于28℃",
+  "assertion": "GT规则不开启空调",
+  "expected": "OFF",
+  "actual": "OFF",
+  "result": "PASS"
+}
+{
+  "case": "边界：温度恰好等于28℃",
+  "assertion": "GTE规则开启灯光",
+  "expected": "ON",
+  "actual": "ON",
+  "result": "PASS"
+}
+{
+  "case": "边界：温度恰好等于28℃",
+  "assertion": "仅GTE规则产生日志",
+  "expected": 1,
+  "actual": 1,
+  "result": "PASS"
+}
+{
+  "case": "异常：动作设备不存在时不崩溃",
+  "assertion": "未抛出异常",
+  "expected": false,
+  "actual": false,
+  "result": "PASS"
+}
+{
+  "case": "异常：动作设备不存在时不崩溃",
+  "assertion": "产生错误日志",
+  "expected": true,
+  "actual": true,
+  "result": "PASS"
+}
+{
+  "case": "异常：动作设备不存在时不崩溃",
+  "assertion": "错误级别",
+  "expected": "ERROR",
+  "actual": "ERROR",
+  "result": "PASS"
+}
+{
+  "case": "异常：动作设备不存在时不崩溃",
+  "assertion": "触发次数不增加",
+  "expected": 0,
+  "actual": 0,
+  "result": "PASS"
+}
+ALL_CORE_TESTS_PASSED

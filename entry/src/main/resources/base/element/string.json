@@ -1,0 +1,32 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "智能家居规则编排与交互仿真系统"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "智居规则中枢入口"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "智居规则中枢"
+    },
+    {
+      "name": "EntryFormAbility_desc",
+      "value": "智能家居状态卡片"
+    },
+    {
+      "name": "EntryFormAbility_label",
+      "value": "智居规则中枢"
+    },
+    {
+      "name": "widget_desc",
+      "value": "智能家居状态卡片"
+    },
+    {
+      "name": "widget_display_name",
+      "value": "智居规则"
+    }
+  ]
+}

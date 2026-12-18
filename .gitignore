@@ -1,0 +1,12 @@
+/node_modules
+/oh_modules
+/build
+/.idea
+/.hvigor
+**/.hvigor
+**/build
+**/.preview
+**/oh_modules
+*.log
+local.properties
+.DS_Store
